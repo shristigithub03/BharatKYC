@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatKYC - Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 0;
+            color: #333;
+        }
+        
+        /* Header styling - Preserved from original */
+        .website-header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions button {
+            background: white;
+            color: #6e8efb;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .user-actions button:hover {
+            background: #f0f2f5;
+            transform: translateY(-2px);
+        }
+        
+        /* Profile Section Styling */
+        .profile-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            height: fit-content;
+        }
+        
+        .profile-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            position: relative;
+        }
+        
+        .verified-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 24px;
+            height: 24px;
+            background: #4caf50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border: 2px solid white;
+            font-size: 12px;
+        }
+        
+        .profile-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .profile-role {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #f9fafc;
+            border-radius: 10px;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #6e8efb;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .profile-actions {
+            margin: 25px 0;
+        }
+        
+        .action-button {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+            color: #444;
+        }
+        
+        .action-button:hover {
+            background: #f0f4ff;
+            border-color: #6e8efb;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(110, 142, 251, 0.15);
+        }
+        
+        .action-button i {
+            margin-right: 10px;
+            color: #6e8efb;
+            font-size: 16px;
+            width: 20px;
+        }
+        
+        /* Main Content Area */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        /* Custom Scrollbar */
+        .profile-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .profile-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .profile-content::-webkit-scrollbar-thumb {
+            background: #c2c2c2;
+            border-radius: 10px;
+        }
+        
+        .profile-content::-webkit-scrollbar-thumb:hover {
+            background: #a0a0a0;
+        }
+        
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: #6e8efb;
+        }
+        
+        /* Personal Info */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        /* Verification Status */
+        .verification-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f9fafc;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .verification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #6e8efb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .verification-content {
+            flex: 1;
+        }
+        
+        .verification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .verification-status {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .status-verified {
+            background: #e6f4ee;
+            color: #0b815a;
+        }
+        
+        .status-pending {
+            background: #fef6e0;
+            color: #b54708;
+        }
+        
+        .status-not-verified {
+            background: #f2e6e6;
+            color: #b42318;
+        }
+        
+        /* Security Settings */
+        .security-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .security-item:hover {
+            border-color: #6e8efb;
+            background: #f0f4ff;
+        }
+        
+        .security-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f4ff;
+            color: #6e8efb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .security-content {
+            flex: 1;
+        }
+        
+        .security-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .security-description {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 45px;
+            height: 22px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 22px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #6e8efb;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(23px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-content {
+                max-height: none;
+                overflow-y: visible;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .profile-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-container {
+                padding: 15px;
+            }
+            
+            .website-header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .nav-item {
+                margin: 5px;
+            }
+            
+            .user-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Website Header - Fixed navbar -->
+    <header class="website-header">
+        <div class="logo" onclick="showPage('home')">
+            <i class="fas fa-id-card"></i> BharatKYC
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="new index.html">Home</a></li>
+            <li class="nav-item"><a href="verification.html">Verification</a></li>
+            <li class="nav-item"><a href="document.html">Documents</a></li>
+            <li class="nav-item active"><a href="profile.html">Profile</a></li>
+            <li class="nav-item"><a href="guide.html">Guide</a></li>
+        </ul>
+        
+        <div class="user-actions">
+            <button onclick="showPage('login')">Login</button>
+            <button onclick="showPage('signup')">Sign Up</button>
+        </div>
+    </header>
+    
+    <!-- Profile Section -->
+    <div class="profile-container">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                    <div class="verified-badge">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h2 class="profile-name">Rahul Sharma</h2>
+                <p class="profile-role">Premium Member</p>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value">85%</div>
+                    <div class="stat-label">Profile Complete</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">3/5</div>
+                    <div class="stat-label">Verifications</div>
+                </div>
+            </div>
+            
+            <div class="profile-actions">
+                <button class="action-button" onclick="editProfile()">
+                    <i class="fas fa-user-edit"></i> Edit Profile
+                </button>
+                <button class="action-button" onclick="upgradeAccount()">
+                    <i class="fas fa-crown"></i> Upgrade Account
+                </button>
+                <button class="action-button" onclick="manageDocuments()">
+                    <i class="fas fa-file-alt"></i> Manage Documents
+                </button>
+                <button class="action-button" onclick="downloadReport()">
+                    <i class="fas fa-download"></i> Download Report
+                </button>
+                <button class="action-button" onclick="showSettings()">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button class="action-button" onclick="contactSupport()">
+                    <i class="fas fa-headset"></i> Contact Support
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="profile-content">
+            <!-- Personal Information Card -->
+            <div class="content-card">
+                <h3 class="card-title"><i class="fas fa-info-circle"></i> Personal Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">Rahul Sharma</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Email Address</div>
+                        <div class="info-value">rahul.sharma@example.com</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Phone Number</div>
+                        <div class="info-value">+91 98765 43210</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Date of Birth</div>
+                        <div class="info-value">15 March 1985</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">123 Main Street, Bangalore, Karnataka 560001</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Member Since</div>
+                        <div class="info-value">12 October 2022</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Verification Status Card -->
+            <div class="content-card">
+                <h3 class="card-title"><i class="fas fa-shield-alt"></i> Verification Status</h3>
+                
+                <div class="verification-item">
+                    <div class="verification-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="verification-content">
+                        <div class="verification-title">Email Verification</div>
+                        <div class="verification-status">
+                            Status: <span class="status-badge status-verified">Verified</span>
+                        </div>
+                    </div>
+                    <button class="action-button" style="width: auto; padding: 8px 15px;" onclick="verifyEmail()">
+                        Reverify
+                    </button>
+                </div>
+                
+                <div class="verification-item">
+                    <div class="verification-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="verification-content">
+                        <div class="verification-title">Phone Verification</div>
+                        <div class="verification-status">
+                            Status: <span class="status-badge status-verified">Verified</span>
+                        </div>
+                    </div>
+                    <button class="action-button" style="width: auto; padding: 8px 15px;" onclick="verifyPhone()">
+                        Reverify
+                    </button>
+                </div>
+                
+                <div class="verification-item">
+                    <div class="verification-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="verification-content">
+                        <div class="verification-title">Aadhaar Verification</div>
+                        <div class="verification-status">
+                            Status: <span class="status-badge status-verified">Verified</span>
+                        </div>
+                    </div>
+                    <button class="action-button" style="width: auto; padding: 8px 15px;" onclick="verifyAadhaar()">
+                        Update
+                    </button>
+                </div>
+                
+                <div class="verification-item">
+                    <div class="verification-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <div class="verification-content">
+                        <div class="verification-title">PAN Verification</div>
+                        <div class="verification-status">
+                            Status: <span class="status-badge status-pending">Pending</span>
+                        </div>
+                    </div>
+                    <button class="action-button" style="width: auto; padding: 8px 15px;" onclick="verifyPAN()">
+                        Verify Now
+                    </button>
+                </div>
+                
+                <div class="verification-item">
+                    <div class="verification-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="verification-content">
+                        <div class="verification-title">Face Verification</div>
+                        <div class="verification-status">
+                            Status: <span class="status-badge status-not-verified">Not Verified</span>
+                        </div>
+                    </div>
+                    <button class="action-button" style="width: auto; padding: 8px 15px;" onclick="verifyFace()">
+                        Verify Now
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Security Settings Card -->
+            <div class="content-card">
+                <h3 class="card-title"><i class="fas fa-lock"></i> Security Settings</h3>
+                
+                <div class="security-item" onclick="toggleSetting('notifications')">
+                    <div class="security-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="security-content">
+                        <div class="security-title">Push Notifications</div>
+                        <div class="security-description">Receive alerts for important activities</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="security-item" onclick="toggleSetting('2fa')">
+                    <div class="security-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="security-content">
+                        <div class="security-title">Two-Factor Authentication</div>
+                        <div class="security-description">Add an extra layer of security to your account</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="security-item" onclick="toggleSetting('biometric')">
+                    <div class="security-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div class="security-content">
+                        <div class="security-title">Biometric Login</div>
+                        <div class="security-description">Use fingerprint or face recognition to login</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="security-item" onclick="toggleSetting('session')">
+                    <div class="security-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="security-content">
+                        <div class="security-title">Auto Timeout</div>
+                        <div class="security-description">Automatically logout after 15 minutes of inactivity</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Function to handle button clicks
+        function editProfile() {
+            alert('Edit Profile button clicked! Opening profile editor...');
+        }
+        
+        function upgradeAccount() {
+            alert('Upgrade Account button clicked! Showing premium plans...');
+        }
+        
+        function manageDocuments() {
+            alert('Manage Documents button clicked! Opening document manager...');
+        }
+        
+        function downloadReport() {
+            alert('Download Report button clicked! Generating your report...');
+        }
+        
+        function showSettings() {
+            alert('Settings button clicked! Opening settings panel...');
+        }
+        
+        function contactSupport() {
+            alert('Contact Support button clicked! Redirecting to support...');
+        }
+        
+        // Verification functions
+        function verifyEmail() {
+            alert('Email verification requested! Check your inbox for verification instructions.');
+        }
+        
+        function verifyPhone() {
+            alert('Phone verification requested! You will receive an OTP shortly.');
+        }
+        
+        function verifyAadhaar() {
+            alert('Aadhaar verification update requested! Opening Aadhaar verification form.');
+        }
+        
+        function verifyPAN() {
+            alert('PAN verification requested! Opening PAN verification form.');
+        }
+        
+        function verifyFace() {
+            alert('Face verification requested! Please allow camera access to continue.');
+        }
+        
+        // Toggle settings
+        function toggleSetting(setting) {
+            const checkbox = event.currentTarget.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            const status = checkbox.checked ? 'enabled' : 'disabled';
+            alert(`${setting} setting ${status}!`);
+            
+            // Prevent the event from bubbling up
+            event.stopPropagation();
+        }
+        
+        // Navigation function (preserved from original)
+        function showPage(pageId) {
+            alert(`Navigating to ${pageId} page...`);
+            // In the actual implementation, this would show the corresponding page
+        }
+        
+        // Initialize toggle switches
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggles = document.querySelectorAll('.toggle-switch input');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                });
+            });
+        });
+    </script>
+</body>
+</html>

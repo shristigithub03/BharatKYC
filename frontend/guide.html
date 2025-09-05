@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BharatKYC - ID Submission Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header styling */
+        .website-header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Guide Container */
+        .guide-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .page-subtitle {
+            color: #666;
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Guide Content */
+        .guide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+        
+        @media (max-width: 900px) {
+            .guide-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .guide-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            height: fit-content;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f4ff;
+        }
+        
+        .section-title i {
+            color: #6e8efb;
+        }
+        
+        /* Requirement List */
+        .requirement-list {
+            list-style: none;
+        }
+        
+        .requirement-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9fafc;
+            border-radius: 8px;
+        }
+        
+        .requirement-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #6e8efb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .requirement-content {
+            flex: 1;
+        }
+        
+        .requirement-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        
+        .requirement-description {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* ID Examples */
+        .id-examples {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        @media (max-width: 600px) {
+            .id-examples {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .id-example {
+            text-align: center;
+            padding: 20px;
+            background: #f9fafc;
+            border-radius: 8px;
+        }
+        
+        .id-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+        
+        .id-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #444;
+        }
+        
+        .id-details {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Process Steps */
+        .process-steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .process-step {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 30px;
+        }
+        
+        .process-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #6e8efb;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .process-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #444;
+            font-size: 18px;
+        }
+        
+        .process-description {
+            color: #666;
+        }
+        
+        /* Tips Section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+        
+        @media (max-width: 600px) {
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tip-item {
+            padding: 20px;
+            background: #f9fafc;
+            border-radius: 8px;
+            border-left: 4px solid #6e8efb;
+        }
+        
+        .tip-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #444;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tip-title i {
+            color: #6e8efb;
+        }
+        
+        .tip-content {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Security Notice */
+        .security-notice {
+            background: #e6f4ee;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .security-icon {
+            color: #0b815a;
+            font-size: 24px;
+        }
+        
+        .security-content {
+            flex: 1;
+        }
+        
+        .security-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #0b815a;
+        }
+        
+        .security-description {
+            color: #0b815a;
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        .guide-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .footer-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #444;
+        }
+        
+        .contact-info {
+            color: #666;
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .website-header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .nav-item {
+                margin: 5px;
+            }
+            
+            .page-title {
+                font-size: 26px;
+            }
+            
+            .page-subtitle {
+                font-size: 16px;
+            }
+            
+            .process-step {
+                padding-left: 60px;
+            }
+            
+            .process-step::before {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Website Header -->
+    <header class="website-header">
+        <div class="logo">
+            <i class="fas fa-id-card"></i> BharatKYC
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="new index.html">Home</a></li>
+            <li class="nav-item"><a href="verification.html">Verification</a></li>
+            <li class="nav-item"><a href="document.html">Documents</a></li>
+            <li class="nav-item"><a href="profile.html">Profile</a></li>
+            <li class="nav-item"><a href="guide.html">Guide</a></li>
+        </ul>
+        
+        <div class="user-actions">
+            <!-- No buttons as requested -->
+        </div>
+    </header>
+    
+    <!-- Guide Container -->
+    <div class="guide-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">
+                <i class="fas fa-file-alt"></i> Government ID Submission Guide
+            </h1>
+            <p class="page-subtitle">
+                Follow this comprehensive guide to ensure your government ID documents are submitted correctly for verification. Proper submission helps expedite the verification process.
+            </p>
+        </div>
+        
+        <!-- Guide Content -->
+        <div class="guide-content">
+            <!-- Left Column -->
+            <div class="guide-column">
+                <!-- Accepted Documents -->
+                <div class="guide-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-check-circle"></i> Accepted Government IDs
+                    </h2>
+                    <p>We accept the following government-issued identification documents for verification:</p>
+                    
+                    <div class="id-examples">
+                        <div class="id-example">
+                            <div class="id-image">
+                                <i class="fas fa-address-card"></i>
+                            </div>
+                            <div class="id-name">Aadhaar Card</div>
+                            <div class="id-details">Issued by UIDAI</div>
+                        </div>
+                        
+                        <div class="id-example">
+                            <div class="id-image">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="id-name">PAN Card</div>
+                            <div class="id-details">Issued by Income Tax Department</div>
+                        </div>
+                        
+                        <div class="id-example">
+                            <div class="id-image">
+                                <i class="fas fa-id-card-alt"></i>
+                            </div>
+                            <div class="id-name">Driving License</div>
+                            <div class="id-details">Issued by RTO</div>
+                        </div>
+                        
+                        <div class="id-example">
+                            <div class="id-image">
+                                <i class="fas fa-passport"></i>
+                            </div>
+                            <div class="id-name">Passport</div>
+                            <div class="id-details">Issued by Ministry of External Affairs</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Requirements -->
+                <div class="guide-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-clipboard-list"></i> Document Requirements
+                    </h2>
+                    <ul class="requirement-list">
+                        <li class="requirement-item">
+                            <div class="requirement-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="requirement-content">
+                                <div class="requirement-title">High-Quality Image</div>
+                                <div class="requirement-description">Document must be clearly visible without blur, glare, or shadows</div>
+                            </div>
+                        </li>
+                        
+                        <li class="requirement-item">
+                            <div class="requirement-icon">
+                                <i class="fas fa-file-image"></i>
+                            </div>
+                            <div class="requirement-content">
+                                <div class="requirement-title">Format & Size</div>
+                                <div class="requirement-description">JPG, PNG, or PDF format, maximum 5MB file size</div>
+                            </div>
+                        </li>
+                        
+                        <li class="requirement-item">
+                            <div class="requirement-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="requirement-content">
+                                <div class="requirement-title">Well-Lit Environment</div>
+                                <div class="requirement-description">Ensure proper lighting to avoid shadows on the document</div>
+                            </div>
+                        </li>
+                        
+                        <li class="requirement-item">
+                            <div class="requirement-icon">
+                                <i class="fas fa-expand"></i>
+                            </div>
+                            <div class="requirement-content">
+                                <div class="requirement-title">Full Document Visible</div>
+                                <div class="requirement-description">All four corners of the document must be visible in the image</div>
+                            </div>
+                        </li>
+                        
+                        <li class="requirement-item">
+                            <div class="requirement-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="requirement-content">
+                                <div class="requirement-title">Valid & Unexpired</div>
+                                <div class="requirement-description">Document must be currently valid and not expired</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="guide-column">
+                <!-- Submission Process -->
+                <div class="guide-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-list-ol"></i> Submission Process
+                    </h2>
+                    <ol class="process-steps">
+                        <li class="process-step">
+                            <div class="process-title">Prepare Your Document</div>
+                            <div class="process-description">Ensure your government ID is physically available and in good condition without any damage or alterations.</div>
+                        </li>
+                        
+                        <li class="process-step">
+                            <div class="process-title">Capture Clear Images</div>
+                            <div class="process-description">Take photos of the front and back of your document against a plain, contrasting background. Ensure all text is readable.</div>
+                        </li>
+                        
+                        <li class="process-step">
+                            <div class="process-title">Upload Documents</div>
+                            <div class="process-description">Access the verification section of the app and upload the images of your document following the on-screen instructions.</div>
+                        </li>
+                        
+                        <li class="process-step">
+                            <div class="process-title">Verification Process</div>
+                            <div class="process-description">Our system will automatically verify the authenticity of your document. This process typically takes 24-48 hours.</div>
+                        </li>
+                        
+                        <li class="process-step">
+                            <div class="process-title">Confirmation</div>
+                            <div class="process-description">You will receive a confirmation notification once your document has been successfully verified.</div>
+                        </li>
+                    </ol>
+                </div>
+                
+                <!-- Tips -->
+                <div class="guide-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-magic"></i> Best Practices
+                    </h2>
+                    <div class="tips-grid">
+                        <div class="tip-item">
+                            <div class="tip-title">
+                                <i class="fas fa-sun"></i> Use Natural Light
+                            </div>
+                            <div class="tip-content">Capture documents in well-lit conditions, preferably with natural daylight, to avoid shadows and glare.</div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-title">
+                                <i class="fas fa-table"></i> Flat Surface
+                            </div>
+                            <div class="tip-content">Place your document on a flat, dark surface to ensure all edges are visible and the document lies flat.</div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-title">
+                                <i class="fas fa-crop-alt"></i> Avoid Cropping
+                            </div>
+                            <div class="tip-content">Ensure the entire document is within the frame, including all four corners and edges.</div>
+                        </div>
+                        
+                        <div class="tip-item">
+                            <div class="tip-title">
+                                <i class="fas fa-hand-paper"></i> No Obstructions
+                            </div>
+                            <div class="tip-content">Make sure your fingers or any other objects are not covering any part of the document.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="security-notice">
+                        <div class="security-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="security-content">
+                            <div class="security-title">Security Assurance</div>
+                            <div class="security-description">Your documents are encrypted and stored securely. We comply with all data protection regulations and never share your information with unauthorized parties.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="guide-footer">
+            <div class="footer-title">Need Further Assistance?</div>
+            <div class="contact-info">
+                If you have any questions about document submission or encounter issues during the process, please contact our support team at support@bharatkyc.com or call our helpline at +91-XXXXX-XXXXX during business hours (9 AM to 6 PM, Monday to Saturday).
+            </div>
+        </div>
+    </div>
+</body>
+</html>

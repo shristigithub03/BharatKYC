@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Verification - BharatKYC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* Header styling */
+        .website-header {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin: 0 15px;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-actions button {
+            background: white;
+            color: #6e8efb;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .user-actions button:hover {
+            background: #f0f2f5;
+            transform: translateY(-2px);
+        }
+        
+        /* Main content area */
+        .main-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+        
+        .page-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+        
+        .page-title i {
+            margin-right: 15px;
+            color: #6e8efb;
+        }
+        
+        /* Content grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        /* Card styling */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #444;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            color: #6e8efb;
+        }
+        
+        /* Feature list */
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: #6e8efb;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        /* Progress bar */
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 8px;
+            height: 8px;
+            margin: 15px 0;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            border-radius: 8px;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            width: 65%;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(106, 142, 251, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(106, 142, 251, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #6e8efb;
+            color: #6e8efb;
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(110, 142, 251, 0.1);
+        }
+        
+        /* Document selection */
+        .document-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .document-option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .document-option:hover {
+            border-color: #6e8efb;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .document-option.selected {
+            border-color: #6e8efb;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .document-option.selected::after {
+            content: '✓';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 25px;
+            height: 25px;
+            background: #6e8efb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .document-option i {
+            font-size: 32px;
+            color: #6e8efb;
+            margin-bottom: 10px;
+        }
+        
+        /* Verification steps */
+        .verification-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .step:hover {
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background: #6e8efb;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content {
+            flex: 1;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .step-description {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        /* Camera preview */
+        .camera-preview {
+            background: #222;
+            height: 250px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camera-preview::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.5);
+            animation: scan 2s infinite linear;
+        }
+        
+        @keyframes scan {
+            0% { top: 20%; }
+            50% { top: 80%; }
+            100% { top: 20%; }
+        }
+        
+        .camera-preview i {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: #e7f3ff;
+            border-left: 4px solid #6e8efb;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .instructions-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .instructions-title i {
+            margin-right: 10px;
+            color: #6e8efb;
+        }
+        
+        /* Upload area */
+        .upload-area {
+            border: 2px dashed #6e8efb;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            margin: 20px 0;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            background: #e9ecef;
+        }
+        
+        .upload-area i {
+            font-size: 48px;
+            color: #6e8efb;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .upload-subtext {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* Document preview */
+        .document-preview {
+            display: none;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .document-preview img {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        
+        /* Footer */
+        .website-footer {
+            background: white;
+            padding: 30px 5%;
+            text-align: center;
+            color: #666;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 15px;
+            color: #444;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #6e8efb;
+        }
+        
+        .footer-bottom {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .website-header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            .nav-item {
+                margin: 5px;
+            }
+            
+            .user-actions {
+                justify-content: center;
+            }
+            
+            .page-title {
+                font-size: 24px;
+            }
+            
+            .preview-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Website Header -->
+    <header class="website-header">
+        <div class="logo">
+            <i class="fas fa-id-card"></i> BharatKYC
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item" onclick="window.location.href='home.html'">Home</li>
+            <li class="nav-item" onclick="window.location.href='verification.html'">Verification</li>
+            <li class="nav-item active">Documents</li>
+            <li class="nav-item" onclick="window.location.href='profile.html'">Profile</li>
+        </ul>
+        
+        <div class="user-actions">
+            <button onclick="window.location.href='login.html'">Login</button>
+            <button onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </header>
+    
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="page-title"><i class="fas fa-file-alt"></i> Document Verification</h1>
+        
+        <div class="card">
+            <div class="card-title"><i class="fas fa-tasks"></i> Document Upload Progress</div>
+            <p>Complete your document verification to finish your KYC process</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" style="width: 30%;"></div>
+            </div>
+            <p id="progressText">30% completed (1 of 3 documents uploaded)</p>
+        </div>
+        
+        <div class="card">
+            <div class="card-title"><i class="fas fa-file-upload"></i> Upload Documents</div>
+            <p>Select the type of document you want to upload</p>
+            
+            <div class="document-options">
+                <div class="document-option" onclick="selectDocument('aadhaar')">
+                    <i class="fas fa-address-card"></i>
+                    <div>Aadhaar Card</div>
+                </div>
+                <div class="document-option" onclick="selectDocument('pan')">
+                    <i class="fas fa-credit-card"></i>
+                    <div>PAN Card</div>
+                </div>
+                <div class="document-option" onclick="selectDocument('driving')">
+                    <i class="fas fa-id-card"></i>
+                    <div>Driver's License</div>
+                </div>
+                <div class="document-option" onclick="selectDocument('voter')">
+                    <i class="fas fa-vote-yea"></i>
+                    <div>Voter ID</div>
+                </div>
+            </div>
+            
+            <div id="uploadSection">
+                <div class="upload-area" onclick="triggerUpload()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <div class="upload-text">Click to upload your document</div>
+                    <div class="upload-subtext">Supported formats: JPG, PNG, PDF (Max 5MB)</div>
+                    <input type="file" id="fileUpload" style="display: none;" accept=".jpg,.jpeg,.png,.pdf" onchange="handleFileUpload(this.files)">
+                </div>
+                
+                <div class="document-preview" id="documentPreview">
+                    <img id="previewImage" src="" alt="Document preview">
+                    <div class="preview-actions">
+                        <button class="btn" onclick="submitDocument()">Submit Document</button>
+                        <button class="btn btn-outline" onclick="cancelUpload()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <div class="instructions-title"><i class="fas fa-info-circle"></i> Document Requirements</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check"></i> Document should be valid and not expired</li>
+                    <li><i class="fas fa-check"></i> All four corners should be visible in the photo</li>
+                    <li><i class="fas fa-check"></i> Text should be clear and readable</li>
+                    <li><i class="fas fa-check"></i> No glare or reflections on the document</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-history"></i> Upload History</div>
+                <div class="verification-steps">
+                    <div class="step">
+                        <div class="step-icon" style="background: #4caf50;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title">Aadhaar Card</div>
+                            <div class="step-description">Uploaded - 12 Oct 2023</div>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon" style="background: #ff9f43;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title">PAN Card</div>
+                            <div class="step-description">Pending upload</div>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-icon" style="background: #ff9f43;">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-title">Driver's License</div>
+                            <div class="step-description">Pending upload</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title"><i class="fas fa-shield-alt"></i> Security & Privacy</div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-lock"></i> Bank-level encryption</li>
+                    <li><i class="fas fa-eye-slash"></i> Data never stored on device</li>
+                    <li><i class="fas fa-check-circle"></i> RBI compliant security</li>
+                    <li><i class="fas fa-user-shield"></i> Your data is 100% secure</li>
+                </ul>
+                <button class="btn btn-outline">Learn More About Security</button>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-title"><i class="fas fa-question-circle"></i> Need Help?</div>
+            <p>If you're having trouble uploading your documents, check our FAQ or contact our support team</p>
+            <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <button class="btn" onclick="window.location.href='faq.html'">View FAQ</button>
+                <button class="btn btn-outline" onclick="window.location.href='support.html'">Contact Support</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="website-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>BharatKYC</h3>
+                <p>Secure identity verification for the digital India. Fast, reliable, and compliant with government regulations.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="new index.html">Home</a></li>
+                    <li><a href="id verification.html">Verification</a></li>
+                    <li><a href="document.html">Documents</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                    <li class="nav-item"><a href="guide.html">Guide</a></li>
+                    
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="faq.html">Help Center</a></li>
+                    <li><a href="faq.html">FAQs</a></li>
+                    <li><a href="support.html">Contact Us</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: support@bharatkyc.com</p>
+                <p>Phone: +91 1800 123 4567</p>
+                <p>Address: Tech Park, Bangalore, India</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2023 BharatKYC - SecureID Technologies. All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Document selection
+        let selectedDocumentType = '';
+        
+        function selectDocument(type) {
+            selectedDocumentType = type;
+            
+            // Update UI to show selected document
+            document.querySelectorAll('.document-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            event.currentTarget.classList.add('selected');
+            
+            // Enable upload section
+            document.getElementById('uploadSection').style.opacity = '1';
+            document.getElementById('uploadSection').style.pointerEvents = 'all';
+        }
+        
+        // File upload handling
+        function triggerUpload() {
+            if (!selectedDocumentType) {
+                alert('Please select a document type first');
+                return;
+            }
+            
+            document.getElementById('fileUpload').click();
+        }
+        
+        function handleFileUpload(files) {
+            if (files.length > 0) {
+                const file = files[0];
+                const fileSize = file.size / 1024 / 1024; // in MB
+                
+                if (fileSize > 5) {
+                    alert('File size exceeds 5MB limit. Please choose a smaller file.');
+                    return;
+                }
+                
+                // Check if it's an image
+                if (file.type.match('image.*')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('previewImage').src = e.target.result;
+                        document.getElementById('documentPreview').style.display = 'block';
+                    }
+                    reader.readAsDataURL(file);
+                } else if (file.type === 'application/pdf') {
+                    // For PDFs, show a placeholder image
+                    document.getElementById('previewImage').src = 'https://cdn-icons-png.flaticon.com/512/337/337946.png';
+                    document.getElementById('documentPreview').style.display = 'block';
+                }
+            }
+        }
+        
+        function cancelUpload() {
+            document.getElementById('fileUpload').value = '';
+            document.getElementById('documentPreview').style.display = 'none';
+        }
+        
+        function submitDocument() {
+            if (!selectedDocumentType) {
+                alert('Please select a document type');
+                return;
+            }
+            
+            // Simulate upload process
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            // Show loading state
+            progressBar.style.width = '45%';
+            progressText.textContent = 'Uploading...';
+            
+            // Simulate server processing
+            setTimeout(() => {
+                progressBar.style.width = '65%';
+                progressText.textContent = '65% completed (2 of 3 documents uploaded)';
+                
+                // Show success message
+                alert(`Your ${getDocumentName(selectedDocumentType)} has been uploaded successfully!`);
+                
+                // Reset UI
+                document.getElementById('fileUpload').value = '';
+                document.getElementById('documentPreview').style.display = 'none';
+                document.querySelectorAll('.document-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                selectedDocumentType = '';
+            }, 2000);
+        }
+        
+        function getDocumentName(type) {
+            switch(type) {
+                case 'aadhaar': return 'Aadhaar Card';
+                case 'pan': return 'PAN Card';
+                case 'driving': return 'Driver\'s License';
+                case 'voter': return 'Voter ID';
+                default: return 'Document';
+            }
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Disable upload section until document type is selected
+            document.getElementById('uploadSection').style.opacity = '0.5';
+            document.getElementById('uploadSection').style.pointerEvents = 'none';
+        });
+    </script>
+</body>
+</html>
